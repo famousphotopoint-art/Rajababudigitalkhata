@@ -1,0 +1,377 @@
+```html
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Raja Babu Digital Khata — Smart Khata</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* Theme & Surface Variables */
+    :root {
+      --bg-deep: #041d16;
+      --bg-emerald: #063b2b;
+      --bg-card: #084734;
+      --gold-primary: #d4af37;
+      --gold-bright: #f5c542;
+      --gold-dark: #9a7416;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-deep);
+      color: #f8fafc;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    .curtain-bg {
+      background-color: #05231a;
+      background-image:
+        radial-gradient(circle at 50% 20%, rgba(16, 185, 129, 0.24) 0%, rgba(4, 24, 18, 0.95) 72%),
+        repeating-linear-gradient(
+          90deg,
+          rgba(0, 0, 0, 0.34) 0px,
+          rgba(16, 185, 129, 0.07) 12px,
+          rgba(0, 0, 0, 0.4) 24px
+        );
+    }
+
+    .gold-pill {
+      background: linear-gradient(135deg, #d4af37 0%, #f5c542 55%, #b8860b 100%);
+      color: #161002;
+      box-shadow: 0 4px 14px rgba(212, 175, 55, 0.35);
+    }
+
+    .silver-3d-btn {
+      background: linear-gradient(180deg, #9ca3af 0%, #4b5563 52%, #374151 55%, #6b7280 100%);
+      border: 2px solid #e5e7eb;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.55);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+    }
+
+    .emerald-card {
+      background: linear-gradient(160deg, #094634 0%, #063b2b 100%);
+      border: 1.5px solid rgba(212, 175, 55, 0.7);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.42);
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+
+    .emerald-card:active {
+      transform: scale(0.97);
+      border-color: #f5c542;
+    }
+
+    .ornate-login-box {
+      background: linear-gradient(180deg, #0d332c 0%, #07221d 100%);
+      border: 2.5px solid #d4af37;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.82);
+    }
+
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #041d16;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #d4af37;
+      border-radius: 9999px;
+    }
+
+    @keyframes ringBell {
+      0%, 100% { transform: rotate(0deg); }
+      20% { transform: rotate(16deg); }
+      40% { transform: rotate(-14deg); }
+      60% { transform: rotate(10deg); }
+      80% { transform: rotate(-8deg); }
+    }
+    .animate-ring {
+      animation: ringBell 1.3s ease-in-out infinite;
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 10mm;
+      }
+      html, body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+        overflow: visible !important;
+        display: block !important;
+      }
+      body > *:not(#print-area) {
+        display: none !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      #print-area {
+        display: block !important;
+        position: static !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+        overflow: visible !important;
+      }
+      #print-area table {
+        width: 100% !important;
+        table-layout: auto !important;
+        border-collapse: collapse !important;
+      }
+      #print-area tr, #print-area .print-total-box {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+      #print-area * {
+        color: #000000 !important;
+        border-color: #222222 !important;
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-start selection:bg-amber-400 selection:text-black">
+
+  <!-- ==================== 1. SPLASH SCREEN WITH BELL + HINDI WELCOME SPEECH ==================== -->
+  <div id="splash-screen" onclick="handleSplashTap()" class="fixed inset-0 z-50 curtain-bg flex flex-col items-center justify-between py-9 px-6 no-print cursor-pointer transition-opacity duration-300">
+    <div class="w-full max-w-md flex items-center justify-between text-xs text-emerald-200/85">
+      <span class="font-mono bg-black/45 px-2.5 py-1 rounded-full border border-amber-500/40">v1.2.3.9 • RAJA BABU DIGITAL KHATA</span>
+      <div class="flex items-center gap-1.5">
+        <span id="splash-live-seconds" class="font-mono bg-emerald-950/90 border border-amber-400/70 text-amber-300 px-2.5 py-1 rounded-full text-xs font-black">0.0s</span>
+        <button type="button" onclick="event.stopPropagation(); soundEngine.playWelcomeGreeting(true); showToast('🔔 स्वागत है राजा बाबू डिजिटल खाता में')" class="flex items-center gap-1 bg-amber-500/20 border border-amber-400/70 text-amber-300 px-2.5 py-1 rounded-full text-xs font-bold">
+          <span class="animate-ring inline-block">🔔</span> नमस्ते
+        </button>
+      </div>
+    </div>
+
+    <div class="flex flex-col items-center text-center my-auto">
+      <div class="relative w-40 h-40 flex items-center justify-center mb-4">
+        <div class="absolute inset-2 rotate-45 rounded-3xl bg-gradient-to-br from-emerald-600 via-emerald-800 to-emerald-950 border-4 border-[#d4af37] shadow-[0_0_35px_rgba(212,175,55,0.45)]"></div>
+        <div class="relative z-10 flex flex-col items-center">
+          <span class="text-3xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-b from-amber-200 via-amber-400 to-red-400">
+            567-RB
+          </span>
+          <div class="mt-1.5 flex gap-1 bg-white/95 px-2.5 py-1 rounded-lg border-2 border-[#d4af37] shadow">
+            <span class="text-emerald-950 font-black text-xs px-1 border-r border-emerald-300">K</span>
+            <span class="text-emerald-950 font-black text-xs px-1 border-r border-emerald-300">H</span>
+            <span class="text-emerald-950 font-black text-xs px-1 border-r border-emerald-300">A</span>
+            <span class="text-emerald-950 font-black text-xs px-1 border-r border-emerald-300">T</span>
+            <span class="text-emerald-950 font-black text-xs px-1">A</span>
+          </div>
+        </div>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-black text-amber-300 tracking-wide">RAJA BABU DIGITAL KHATA</h1>
+      <p class="text-emerald-200 text-xs sm:text-sm mt-1">स्वागत है राजा बाबू डिजिटल खाता में • स्मार्ट खाता • सरकारी PF/आय</p>
+      <div id="splash-speech-status" class="mt-3 inline-flex items-center gap-2 bg-black/50 border border-[#d4af37]/50 px-3 py-1 rounded-full text-[11px] font-bold text-amber-200">
+        <span>🗣️</span>
+        <span id="splash-speech-text">"स्वागत है राजा बाबू डिजिटल खाता में"</span>
+      </div>
+    </div>
+
+    <div class="w-full max-w-md space-y-2.5">
+      <div class="relative w-full h-6 bg-black/75 rounded-full border-2 border-[#d4af37]/70 p-0.5 overflow-hidden">
+        <div id="splash-bar" class="h-full rounded-full bg-gradient-to-r from-emerald-500 via-lime-400 to-amber-400 transition-all duration-100" style="width: 10%;"></div>
+        <span id="splash-percent" class="absolute inset-0 flex items-center justify-center text-[11px] font-extrabold text-white">0.0s</span>
+      </div>
+      <div class="flex items-center justify-between text-amber-300 font-bold text-[11px]">
+        <span>बोलना व टाइमर पूरा होते ही Login स्क्रीन खुलेगी</span>
+        <button type="button" onclick="event.stopPropagation(); forceAdvanceToLogin()" class="underline text-amber-200 hover:text-white">आगे बढ़ें →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 2. STRICT AUTH SCREEN (REGISTER -> SUCCESS -> LOCKED LOGIN -> FORMAT RECOVERY) ==================== -->
+  <div id="auth-screen" class="hidden fixed inset-0 z-40 curtain-bg overflow-y-auto py-6 px-4 flex flex-col items-center justify-center no-print">
+    <div class="w-full max-w-md flex items-center justify-between mb-3">
+      <div class="inline-flex items-center gap-2 bg-emerald-950/95 border border-[#d4af37] px-3.5 py-1.5 rounded-full shadow-lg">
+        <span class="text-amber-400 text-base">🔐</span>
+        <span class="font-extrabold text-amber-300 text-xs sm:text-sm tracking-wide">STRICT ACCOUNT AUTH</span>
+      </div>
+      <div class="flex gap-1.5">
+        <button type="button" onclick="switchAuthMode('register')" class="px-2.5 py-1 rounded-full gold-pill font-black text-[11px]">
+          New Register
+        </button>
+        <button type="button" onclick="switchAuthMode('login')" class="px-2.5 py-1 rounded-full bg-emerald-900 border border-[#d4af37]/70 text-amber-200 font-extrabold text-[11px]">
+          Login
+        </button>
+        <button type="button" onclick="switchAuthMode('format')" class="px-2.5 py-1 rounded-full bg-red-950 border border-red-400/70 text-red-200 font-extrabold text-[11px]">
+          Format Reset
+        </button>
+      </div>
+    </div>
+
+    <!-- Registration / Format Status Banner -->
+    <div id="auth-success-banner" class="hidden w-full max-w-md mb-3 bg-emerald-900/95 border-2 border-lime-400 rounded-2xl p-3.5 text-xs text-white shadow-xl space-y-1">
+      <div class="flex items-center justify-between">
+        <span id="auth-banner-title" class="font-black text-lime-300 text-sm">✅ Registration Successfully!</span>
+        <button type="button" onclick="document.getElementById('auth-success-banner').classList.add('hidden')" class="text-lime-200 font-bold text-xs">✕</button>
+      </div>
+      <p id="auth-success-details" class="text-emerald-100 leading-relaxed"></p>
+    </div>
+
+    <!-- 2A. STRICT USER ID & PASSWORD LOGIN CARD -->
+    <div id="login-card" class="hidden w-full max-w-md relative mt-1">
+      <div class="mx-auto w-52 bg-gradient-to-b from-amber-300 to-[#d4af37] text-emerald-950 font-black text-center py-1.5 rounded-t-2xl border-t-2 border-x-2 border-amber-200 text-sm">
+        🔑 Registered User ID &amp; Password
+      </div>
+      <div class="ornate-login-box rounded-2xl p-5 space-y-3.5">
+        <div class="bg-emerald-950/90 border border-[#d4af37]/50 rounded-xl p-2.5 text-[11px] text-amber-200 leading-relaxed">
+          एक बार <b>New Registration</b> सफल होने के बाद केवल उसी <b>User ID / Mobile</b> और <b>सही Password</b> से Login होगा। कोई भी अनजान पासवर्ड स्वीकार नहीं होगा।
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-amber-200 mb-1">Registered User ID या Mobile Number *</label>
+          <input id="login-userid" type="text" value="" autocomplete="off" placeholder="Enter registered User ID or 10-digit Mobile" class="w-full bg-[#041814] border border-emerald-600/70 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-amber-200 mb-1">Password *</label>
+          <input id="login-password" type="password" value="" autocomplete="new-password" placeholder="Enter your exact password" class="w-full bg-[#041814] border border-emerald-600/70 rounded-xl px-3 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400" />
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <button type="button" onclick="handleLogin()" class="silver-3d-btn px-7 py-2.5 rounded-full text-white font-extrabold text-sm active:scale-95 transition">
+            Login
+          </button>
+          <div class="flex flex-col items-end gap-1">
+            <button type="button" onclick="switchAuthMode('format')" class="text-xs text-rose-300 underline font-extrabold">
+              पासवर्ड भूल गए? Format करके रीसेट करें
+            </button>
+            <button type="button" onclick="switchAuthMode('register')" class="text-[11px] text-amber-300 underline font-bold">
+              नया User ID / Password रजिस्टर करें
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2B. NEW REGISTRATION CARD -->
+    <div id="register-card" class="w-full max-w-md relative mt-1">
+      <div class="mx-auto w-64 bg-gradient-to-r from-emerald-800 via-emerald-700 to-emerald-800 border-2 border-[#d4af37] rounded-2xl py-2 px-4 text-center shadow-xl -mb-3 relative z-10">
+        <div class="text-[10px] font-bold text-amber-200 uppercase">🎁 New Registration</div>
+        <div class="text-lg font-black text-white">Name + Mobile + OTP + Password</div>
+      </div>
+
+      <div class="bg-[#07372b] border-2 border-[#d4af37] rounded-3xl p-5 pt-7 shadow-2xl space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-amber-200 mb-1">पूरा नाम (Full Name) *</label>
+          <input id="reg-name" type="text" value="" placeholder="Enter your full name" class="w-full bg-[#041d16] border border-emerald-600/60 rounded-xl px-3 py-2 text-sm text-white focus:outline-none" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-amber-200 mb-1">Mobile Number (10 अंक) *</label>
+          <div class="flex items-center bg-[#041d16] border border-emerald-600/60 rounded-xl px-3 py-2">
+            <span class="text-amber-300 font-bold text-sm pr-2 border-r border-emerald-800">+91</span>
+            <input id="reg-mobile" type="tel" value="" placeholder="Enter 10-digit mobile number" class="bg-transparent w-full pl-2.5 text-sm text-white focus:outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-amber-200 mb-1">OTP सत्यापन *</label>
+          <div class="flex gap-2">
+            <input id="reg-otp" type="text" maxlength="6" value="" placeholder="Enter OTP" class="flex-1 bg-[#041d16] border border-emerald-600/60 rounded-xl px-3 py-2 text-sm text-white focus:outline-none" />
+            <button type="button" onclick="generateRegOTP()" class="silver-3d-btn px-3.5 py-2 rounded-xl text-xs font-extrabold text-white shrink-0">
+              Send OTP
+            </button>
+          </div>
+          <p id="reg-otp-hint" class="text-[11px] text-emerald-300 mt-1">रजिस्टर करने के लिए Send OTP दबाएं।</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-bold text-amber-200 mb-1">अपना Password बनाएं * (4+ अक्षर)</label>
+            <input id="reg-password" type="password" value="" autocomplete="new-password" placeholder="Create password" class="w-full bg-[#041d16] border border-emerald-600/60 rounded-xl px-3 py-2 text-sm text-white focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-amber-200 mb-1">Confirm Password *</label>
+            <input id="reg-confirm-password" type="password" value="" autocomplete="new-password" placeholder="Confirm password" class="w-full bg-[#041d16] border border-emerald-600/60 rounded-xl px-3 py-2 text-sm text-white focus:outline-none" />
+          </div>
+        </div>
+
+        <button type="button" onclick="handleRegister()" class="w-full gold-pill py-2.5 rounded-full font-black text-sm tracking-wide mt-1">
+          Verify OTP &amp; Complete Registration
+        </button>
+
+        <div class="text-center pt-1">
+          <button type="button" onclick="switchAuthMode('login')" class="text-xs text-amber-300 underline font-semibold">
+            पहले से User ID / Password बना है? Login करें
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2C. FORMAT + MOBILE + NAME + OTP PASSWORD RECOVERY CARD -->
+    <div id="format-card" class="hidden w-full max-w-md relative mt-1">
+      <div class="mx-auto w-64 bg-gradient-to-r from-red-900 via-red-700 to-red-900 border-2 border-[#d4af37] rounded-2xl py-2 px-4 text-center shadow-xl -mb-3 relative z-10">
+        <div class="text-[10px] font-bold text-amber-200 uppercase">⚠️ Password Recovery</div>
+        <div class="text-base font-black text-white">Format + Mobile + Name + OTP</div>
+      </div>
+
+      <div class="bg-[#07372b] border-2 border-red-400/80 rounded-3xl p-5 pt-7 shadow-2xl space-y-3">
+        <div class="bg-red-950/75 border border-red-400/60 rounded-xl p-2.5 text-[11px] text-red-100 leading-relaxed">
+          <b>बिना Format के Password बदला नहीं जाएगा!</b> पासवर्ड भूलने पर पहले <b>Format Lock</b> करें, फिर रजिस्टर्ड <b>Mobile Number + पूरा नाम + OTP सत्यापन</b> के बाद ही नया Password सेट करके Login कर पाएंगे।
+        </div>
+
+        <div class="flex items-center justify-between bg-[#041d16] border border-[#d4af37]/50 rounded-xl px-3 py-2">
+          <span id="format-status-badge" class="text-xs font-extrabold text-amber-300">चरण 1: Format Lock आवश्यक</span>
+          <button type="button" onclick="executeFormatPasswordLock()" class="px-3 py-1 rounded-lg bg-red-600 hover:bg-red-500 text-white font-black text-xs">
+            🧨 Format करें
+          </button>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-amber-200 mb-1">रजिस्टर्ड Mobile Number (10 अंक) *</label>
+          <input id="fmt-mobile" type="tel" value="" placeholder="Enter registered 10-digit mobile" class="w-full bg-[#041d16] border border-emerald-600/60 rounded-xl px-3 py-2 text-sm text-white focus:outline-none" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-amber-200 mb-1">रजिस्टर्ड पूरा नाम (Full Name) *</label>
+          <input id="fmt-name" type="text" value="" placeholder="Enter registered full name" class="w-full bg-[#041d16] border border-emerald-600/60 rounded-xl px-3 py-2 text-sm text-white focus:outline-none" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-amber-200 mb-1">OTP सत्यापन *</label>
+          <div class="flex gap-2">
+            <input id="fmt-otp" type="text" maxlength="6" value="" placeholder="Enter OTP" class="flex-1 bg-[#041d16] border border-emerald-600/60 rounded-xl px-3 py-2 text-sm text-white focus:outline-none" />
+            <button type="button" onclick="generateFormatOTP()" class="silver-3d-btn px-3.5 py-2 rounded-xl text-xs font-extrabold text-white shrink-0">
+              Send OTP
+            </button>
+          </div>
+          <p id="fmt-otp-hint" class="text-[11px] text-emerald-300 mt-1">पहले Format करें, फिर Mobile + Name डालकर OTP भेजें।</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-bold text-amber-200 mb-1">नया Password बनाएं * (4+ अक्षर)</label>
+            <input id="fmt-new-password" type="password" value="" autocomplete="new-password" placeholder="New password" class="w-full bg-[#041d16] border border-emerald-600/60 rounded-xl px-3 py-2 text-sm text-white focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-amber-200 mb-1">नया Confirm Password *</label>
+            <input id="fmt-confirm-password" type="password" value="" autocomplete="new-password" placeholder="Confirm new password" class="w-full bg-[#041d16] border border-emerald-600/60 rounded-xl px-3 py-2 text-sm text-white focus:outline-none" />
+          </div>
+        </div>
+
+        <button type="button" onclick="handleFormatPasswordReset()" class="w-full gold-pill py-2.5 rounded-full font-black text-sm tracking-wide mt-1">
+          Verify OTP &amp; Save New Password
+        </button>
+
+        <div class="t
